@@ -1,0 +1,217 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CoinForge · Economy &amp; PvP Minecraft Server</title>
+<meta name="description" content="CoinForge – an economy and PvP Minecraft server. Sell items for coins, open crates, stack spawners, trade on the auction house and fight in duels. Join at play.coinforgesmp.net">
+<meta property="og:title" content="CoinForge · Economy &amp; PvP">
+<meta property="og:description" content="Grind, sell and build your fortune. Crates, spawners, auction house, duels. Join at play.coinforgesmp.net">
+<meta property="og:url" content="https://coinforgesmp.net/">
+<meta name="theme-color" content="#FFB300">
+<link rel="canonical" href="https://coinforgesmp.net/">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E🪙%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700;900&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#0d0b12; --bg2:#15121d; --card:#1b1725; --line:#2c2639; --text:#f3eff8; --muted:#a59cb6;
+    --a:#FFB300; --b:#FFE259; --ok:#3ddc84; --bad:#ff5f6d; --discord:#5865F2;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  [hidden]{display:none!important}
+  html{scroll-behavior:smooth}
+  body{background:var(--bg);color:var(--text);font-family:Inter,system-ui,sans-serif;line-height:1.55;overflow-x:hidden}
+  a{color:inherit;text-decoration:none}
+  .wrap{max-width:1100px;margin:0 auto;padding:0 20px}
+  .grad{background:linear-gradient(90deg,var(--a),var(--b));-webkit-background-clip:text;background-clip:text;color:transparent}
+
+  nav{position:sticky;top:0;z-index:10;background:rgba(13,11,18,.82);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+  nav .wrap{display:flex;align-items:center;justify-content:space-between;height:60px}
+  nav .logo{font-weight:900;letter-spacing:.5px}
+  nav .links{display:flex;gap:22px;font-size:14px;color:var(--muted)}
+  nav .links a:hover{color:var(--text)}
+  @media(max-width:640px){nav .links{display:none}}
+
+  header{position:relative;padding:110px 0 90px;text-align:center;overflow:hidden}
+  header::before{content:"";position:absolute;inset:-40% -10% auto;height:620px;background:radial-gradient(ellipse at center,rgba(255,179,0,.26),rgba(255,226,89,.10) 45%,transparent 70%);pointer-events:none}
+  .season{display:inline-block;padding:6px 14px;border:1px solid var(--line);border-radius:999px;font-size:13px;color:var(--muted);background:var(--bg2)}
+  h1{font-size:clamp(44px,9vw,92px);font-weight:900;letter-spacing:-2px;line-height:1;margin:22px 0 16px}
+  .tag{font-size:clamp(16px,2.4vw,20px);color:var(--muted);max-width:620px;margin:0 auto 34px}
+  .cta{display:flex;flex-wrap:wrap;gap:12px;justify-content:center}
+  .btn{display:inline-flex;align-items:center;gap:10px;padding:14px 22px;border-radius:12px;font-weight:700;font-size:16px;border:0;cursor:pointer;font-family:inherit;transition:transform .15s,box-shadow .15s}
+  .btn:hover{transform:translateY(-2px)}
+  .btn-ip{background:linear-gradient(90deg,var(--a),var(--b));color:#1a1300;box-shadow:0 10px 30px rgba(255,179,0,.3)}
+  .btn-ip code{font-family:inherit}
+  .btn-dc{background:var(--discord);color:#fff}
+  .copied{font-size:13px;color:var(--ok);height:20px;margin-top:12px;opacity:0;transition:opacity .2s}
+  .copied.show{opacity:1}
+
+  .status{display:flex;flex-wrap:wrap;gap:14px;justify-content:center;margin-top:44px}
+  .stat{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px 22px;min-width:160px}
+  .stat .k{font-size:12px;text-transform:uppercase;letter-spacing:1px;color:var(--muted)}
+  .stat .v{font-size:22px;font-weight:800;margin-top:2px;display:flex;align-items:center;gap:8px;justify-content:center}
+  .dot{width:10px;height:10px;border-radius:50%;background:var(--muted)}
+  .dot.on{background:var(--ok);box-shadow:0 0 12px var(--ok)}
+  .dot.off{background:var(--bad)}
+  .players{margin-top:14px;font-size:13px;color:var(--muted);max-width:700px;margin-inline:auto}
+
+  section{padding:80px 0;border-top:1px solid var(--line)}
+  h2{font-size:clamp(28px,4vw,40px);font-weight:900;letter-spacing:-1px;margin-bottom:10px}
+  .sub{color:var(--muted);margin-bottom:36px}
+
+  .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:22px;transition:border-color .2s,transform .2s}
+  .card:hover{border-color:rgba(255,179,0,.5);transform:translateY(-3px)}
+  .card .ic{font-size:26px;margin-bottom:10px}
+  .card h3{font-size:18px;margin-bottom:6px}
+  .card p{color:var(--muted);font-size:14.5px}
+
+  .rules{display:grid;gap:12px;counter-reset:r}
+  .rule{display:flex;gap:16px;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px 20px;align-items:flex-start}
+  .rule::before{counter-increment:r;content:counter(r);flex:0 0 32px;height:32px;border-radius:9px;display:grid;place-items:center;font-weight:800;background:linear-gradient(135deg,var(--a),var(--b));color:#1a1300}
+  .rule b{display:block}
+  .rule span{color:var(--muted);font-size:14.5px}
+  .note{margin-top:18px;color:var(--muted);font-size:14px}
+  .note a{color:var(--b);text-decoration:underline}
+
+  .staff{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:16px}
+  .member{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:22px 16px;text-align:center}
+  .member img{width:72px;height:72px;border-radius:12px;image-rendering:pixelated;background:var(--bg2)}
+  .member .n{font-weight:800;margin-top:12px;word-break:break-all}
+  .role{display:inline-block;margin-top:8px;font-size:12px;font-weight:800;letter-spacing:.6px;text-transform:uppercase;padding:4px 10px;border-radius:999px}
+  .r-owner{background:rgba(170,0,0,.2);color:#ff5555}
+  .r-mgmt{background:rgba(255,85,85,.15);color:#ff7a7a}
+  .r-mod{background:rgba(85,85,255,.18);color:#8f8fff}
+
+  .join{text-align:center}
+  .steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:16px;margin:30px 0 36px;text-align:left}
+  .step{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:20px}
+  .step .n{font-size:13px;color:var(--b);font-weight:800}
+  .step p{color:var(--muted);font-size:14.5px;margin-top:4px}
+
+  footer{border-top:1px solid var(--line);padding:30px 0;color:var(--muted);font-size:13px;text-align:center}
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="wrap">
+    <a class="logo" href="#"><span class="grad">🪙 COINFORGE</span></a>
+    <div class="links">
+      <a href="#features">Features</a><a href="#rules">Rules</a><a href="#join">Join</a>
+    </div>
+  </div>
+</nav>
+
+<header>
+  <div class="wrap">
+    <span class="season">💰 Economy · ⚔️ PvP</span>
+    <h1><span class="grad">COINFORGE</span></h1>
+    <p class="tag">Grind, sell and build your fortune. Turn everything you farm into coins, open crates for rare loot, stack spawners and fight your way to the top of the baltop.</p>
+    <div class="cta">
+      <button class="btn btn-ip" id="copyIp" type="button">📋 <code>play.coinforgesmp.net</code></button>
+      <a class="btn btn-dc dc-link" href="#" target="_blank" rel="noopener" hidden>Join our Discord</a>
+    </div>
+    <div class="copied" id="copied">IP copied! Paste it into Multiplayer → Add Server.</div>
+
+    <div class="status" aria-live="polite">
+      <div class="stat"><div class="k">Status</div><div class="v"><span class="dot" id="dot"></span><span id="st">Checking…</span></div></div>
+      <div class="stat"><div class="k">Players</div><div class="v" id="pl">–</div></div>
+      <div class="stat"><div class="k">Version</div><div class="v" id="ver">26.2</div></div>
+    </div>
+    <div class="players" id="names"></div>
+  </div>
+</header>
+
+<section id="features">
+  <div class="wrap">
+    <h2>Make money. <span class="grad">Spend it.</span> Fight for it.</h2>
+    <p class="sub">Survival with a full economy and PvP built in.</p>
+    <div class="grid">
+      <div class="card"><div class="ic">💰</div><h3>Sell Anything</h3><p>Farm, mine and grind, then cash out with /sell. Check prices with /worth and track your earnings with /sellhistory.</p></div>
+      <div class="card"><div class="ic">🪄</div><h3>Sell Wands</h3><p>Right-click a chest to sell everything inside it at once, with multipliers for bigger payouts.</p></div>
+      <div class="card"><div class="ic">🎁</div><h3>Crates</h3><p>Earn keys and open crates at spawn for rare loot. Preview every reward and its chance before you open.</p></div>
+      <div class="card"><div class="ic">🧱</div><h3>Spawners</h3><p>Buy, stack and upgrade spawners to build money farms that work while you're away.</p></div>
+      <div class="card"><div class="ic">🏪</div><h3>Shop &amp; Auction House</h3><p>Buy what you need from the server shop, or sell your best items to other players on the auction house.</p></div>
+      <div class="card"><div class="ic">⚔️</div><h3>Duels &amp; PvP</h3><p>Challenge anyone to a duel or fight in the open world. Combat tagging stops players logging out mid-fight.</p></div>
+      <div class="card"><div class="ic">📈</div><h3>Leaderboards</h3><p>Climb the baltop and stat leaderboards and show everyone who's richest.</p></div>
+      <div class="card"><div class="ic">🧭</div><h3>Warps, Homes &amp; RTP</h3><p>Set homes, use warps and random teleport into fresh land to start your empire.</p></div>
+      <div class="card"><div class="ic">🎙️</div><h3>Proximity Voice Chat</h3><p>Install Simple Voice Chat to talk to players near you in-game.</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="rules">
+  <div class="wrap">
+    <h2>Server <span class="grad">rules</span></h2>
+    <p class="sub">Keep it fair so everyone can enjoy the grind.</p>
+    <div class="rules">
+      <div class="rule"><div><b>No cheating</b><span>Hacked clients, x-ray and auto-clickers are not allowed.</span></div></div>
+      <div class="rule"><div><b>No exploiting</b><span>Duplication glitches and economy exploits get you banned and your money reset. Found a bug? Report it to staff.</span></div></div>
+      <div class="rule"><div><b>No combat logging</b><span>Logging out while in combat is punished.</span></div></div>
+      <div class="rule"><div><b>No scamming in trades</b><span>Deals made in chat or on the auction house must be honoured.</span></div></div>
+      <div class="rule"><div><b>Respect everyone</b><span>No slurs, hate speech, harassment or advertising other servers.</span></div></div>
+    </div>
+    <p class="note">Staff have the final say. Got a problem? Contact a staff member in-game.</p>
+  </div>
+</section>
+
+<section id="join" class="join">
+  <div class="wrap">
+    <h2>Ready to <span class="grad">join?</span></h2>
+    <p class="sub">Java Edition · 26.2 (older versions supported)</p>
+    <div class="steps">
+      <div class="step"><div class="n">STEP 1</div><b>Open Minecraft</b><p>Launch Java Edition and go to Multiplayer.</p></div>
+      <div class="step"><div class="n">STEP 2</div><b>Add the server</b><p>Click Add Server and enter <b>play.coinforgesmp.net</b></p></div>
+      <div class="step"><div class="n">STEP 3</div><b>Start earning</b><p>Grab some resources, /sell them and start building your fortune.</p></div>
+    </div>
+    <div class="cta">
+      <button class="btn btn-ip" id="copyIp2" type="button">📋 Copy IP</button>
+      <a class="btn btn-dc dc-link" href="#" target="_blank" rel="noopener" hidden>Join Discord</a>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">© <span id="yr"></span> CoinForge · Not an official Minecraft product. Not approved by or associated with Mojang or Microsoft.</div>
+</footer>
+
+<script>
+  const IP = "play.coinforgesmp.net";
+  // Put your Discord invite here (e.g. "https://discord.gg/abc123") and the Discord buttons appear.
+  const DISCORD = "";
+
+  document.getElementById("yr").textContent = new Date().getFullYear();
+  if (DISCORD) document.querySelectorAll(".dc-link").forEach(a => { a.href = DISCORD; a.hidden = false; });
+
+  function copyIp() {
+    const done = () => { const c = document.getElementById("copied"); c.classList.add("show"); setTimeout(() => c.classList.remove("show"), 2500); };
+    if (navigator.clipboard) navigator.clipboard.writeText(IP).then(done, done);
+    else { const t = document.createElement("textarea"); t.value = IP; document.body.appendChild(t); t.select(); document.execCommand("copy"); t.remove(); done(); }
+  }
+  document.getElementById("copyIp").addEventListener("click", copyIp);
+  document.getElementById("copyIp2").addEventListener("click", () => { copyIp(); window.scrollTo({ top: 0 }); });
+
+  async function status() {
+    const dot = document.getElementById("dot"), st = document.getElementById("st"), pl = document.getElementById("pl"), names = document.getElementById("names");
+    try {
+      const r = await fetch("https://api.mcsrvstat.us/3/" + IP, { cache: "no-store" });
+      const j = await r.json();
+      if (j.online) {
+        dot.className = "dot on"; st.textContent = "Online";
+        pl.textContent = (j.players ? j.players.online : 0) + " / " + (j.players ? j.players.max : "?");
+        const list = j.players && j.players.list ? j.players.list.map(p => p.name) : [];
+        names.textContent = list.length ? "Online now: " + list.slice(0, 30).join(", ") + (list.length > 30 ? " …" : "") : "";
+      } else {
+        dot.className = "dot off"; st.textContent = "Offline"; pl.textContent = "0"; names.textContent = "";
+      }
+    } catch (e) {
+      st.textContent = "Unknown";
+    }
+  }
+  status();
+  setInterval(status, 60000);
+</script>
+</body>
+</html>
