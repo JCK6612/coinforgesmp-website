@@ -10,7 +10,9 @@
 <meta property="og:url" content="https://coinforgesmp.net/">
 <meta name="theme-color" content="#FFB300">
 <link rel="canonical" href="https://coinforgesmp.net/">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E🪙%3C/text%3E%3C/svg%3E">
+<link rel="icon" type="image/png" href="favicon.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta property="og:image" content="https://coinforgesmp.net/logo.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700;900&display=swap" rel="stylesheet">
 <style>
@@ -97,7 +99,7 @@
 
 <nav>
   <div class="wrap">
-    <a class="logo" href="#"><span class="grad">🪙 COINFORGE</span></a>
+    <a class="logo" href="#"><img src="favicon.png" alt="" width="24" height="24" style="vertical-align:-5px;margin-right:8px;image-rendering:pixelated"><span class="grad">COINFORGE</span></a>
     <div class="links">
       <a href="#features">Features</a><a href="#rules">Rules</a><a href="#join">Join</a>
     </div>
@@ -106,6 +108,7 @@
 
 <header>
   <div class="wrap">
+    <img src="logo.png" alt="CoinForge logo" width="140" height="140" style="display:block;margin:0 auto 18px;image-rendering:pixelated;border-radius:24px;box-shadow:0 12px 40px rgba(255,179,0,.25)">
     <span class="season">💰 Economy · ⚔️ PvP</span>
     <h1><span class="grad">COINFORGE</span></h1>
     <p class="tag">Grind, sell and build your fortune. Turn everything you farm into coins, open crates for rare loot, stack spawners and fight your way to the top of the baltop.</p>
@@ -153,7 +156,7 @@
       <div class="rule"><div><b>No scamming in trades</b><span>Deals made in chat or on the auction house must be honoured.</span></div></div>
       <div class="rule"><div><b>Respect everyone</b><span>No slurs, hate speech, harassment or advertising other servers.</span></div></div>
     </div>
-    <p class="note">Staff have the final say. Got a problem? Contact a staff member in-game.</p>
+    <p class="note">Staff have the final say. Got a problem? Contact a staff member in-game or open a ticket on our <a href="https://discord.gg/qWu2yM2hw7" target="_blank" rel="noopener">Discord</a>.</p>
   </div>
 </section>
 
@@ -180,7 +183,7 @@
 <script>
   const IP = "play.coinforgesmp.net";
   // Put your Discord invite here (e.g. "https://discord.gg/abc123") and the Discord buttons appear.
-  const DISCORD = "";
+  const DISCORD = "https://discord.gg/qWu2yM2hw7";
 
   document.getElementById("yr").textContent = new Date().getFullYear();
   if (DISCORD) document.querySelectorAll(".dc-link").forEach(a => { a.href = DISCORD; a.hidden = false; });
